@@ -301,7 +301,14 @@ export default class SPathUtil {
    * @param {T} entity - The entity instance for which to generate the content schema. The generic type `T` must extend {@link CoreEntity}.
    * @returns {{ description: string; content: { 'application/json': { schema: SSchemaEl } }; } | undefined} An object containing the content schema, or `undefined` if no metadata is available for the entity.
    */
-  static contentSchemaFromEntity<T extends CoreEntity>(entity: T) {
+  static contentSchemaFromEntity<T extends CoreEntity>(
+    entity: T,
+  ):
+    | {
+        description: string;
+        content: { 'application/json': { schema: SSchemaEl } };
+      }
+    | undefined {
     const meta = getEntityMeta(entity);
     if (!meta) {
       return undefined;

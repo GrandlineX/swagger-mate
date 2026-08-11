@@ -1,6 +1,6 @@
 {
   "name": "@grandlinex/swagger-mate",
-  "version": "3.0.0-alpha.2",
+  "version": "3.0.0-alpha.3",
   "type": "module",
   "exports": {
     ".": {
@@ -37,7 +37,7 @@
     "swagger-mate-esm": "./dist/mjs/cli.js"
   },
   "dependencies": {
-    "@grandlinex/core": "3.0.0-alpha.2",
+    "@grandlinex/core": "3.0.0-alpha.3",
     "@grandlinex/base-con": "2.0.0",
     "js-yaml": "5.2.3",
     "reflect-metadata": "0.2.2"
@@ -70,7 +70,7 @@
     "ts-jest": "29.3.4",
     "ts-loader": "9.5.2",
     "ts-node": "10.9.2",
-    "typedoc": "0.28.16",
+    "typedoc": "0.28.20",
     "typescript": "5.9.3"
   }
 }

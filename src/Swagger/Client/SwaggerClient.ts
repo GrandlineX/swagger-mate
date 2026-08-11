@@ -217,11 +217,11 @@ function createPackage(name?: string, version?: string) {
     module: 'dist/mjs/index.js',
     devDependencies: {
       '@types/node': '22.15.32',
-      typescript: '5.9.2',
+      typescript: '5.9.3',
     },
     peerDependencies: {
       '@grandlinex/base-con': '2.0.0',
-      axios: '>=1.16.1',
+      axios: '>=1.19.0',
       'form-data': '>=4.0.5',
     },
     scripts: {
@@ -242,7 +242,7 @@ function createPackage(name?: string, version?: string) {
         jsx: 'react',
         baseUrl: './src',
         declaration: true,
-        target: 'ES2020',
+        target: 'ES2024',
         module: module ? 'NodeNext' : 'commonjs',
         outDir: module ? './dist/mjs' : './dist/cjs',
         strict: true,
