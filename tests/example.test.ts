@@ -1,3 +1,4 @@
+import { describe ,expect ,test } from "vitest"
 import { Server } from 'net';
 import axios from 'axios';
 import {
@@ -7,7 +8,7 @@ import {
   SwaggerUtil,
   SwaggerClient,
   getSComponent,
-} from '../index.js';
+} from '../src/index.js';
 import Root from './class/Root.js';
 import {ActonOne, ActonTwo, ActonThree, ActonFour, ActonFive, ActonSix} from './class/Actions.js';
 import { Entity01 } from './class/Entity.js';
@@ -71,7 +72,7 @@ describe('WebInterface', () => {
       const base = await axios.get('http://localhost:9009/');
       expect(base.status).toBe(200);
       const dev = await axios.get('http://localhost:9009/spec');
-      expect(base.status).toBe(200);
+      expect(dev.status).toBe(200);
     }
   });
   test('stop', async () => {

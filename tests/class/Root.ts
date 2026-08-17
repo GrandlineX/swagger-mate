@@ -1,4 +1,4 @@
-import { SPathUtil, Swagger } from '../../index.js';
+import { Swagger , SPathUtil} from "../../src";
 
 @Swagger({
   info: {

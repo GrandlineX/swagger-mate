@@ -3,8 +3,8 @@ import * as fs from 'fs';
 import { XUtil } from '@grandlinex/core';
 import {
   isSwaggerRef,
-  SwaggerConfig,
-  SwaggerRPathTypes,
+  type SwaggerConfig,
+  type SwaggerRPathTypes,
 } from '../Meta/SwaggerTypes.js';
 import {
   abstractInterfaceTemplate,
@@ -19,7 +19,7 @@ import {
 } from './ClientUtil.js';
 import functionProps from './FunctionProps.js';
 import SwaggerUtil from '../SwaggerUtil.js';
-import PathHelp, { getBaseFolder } from '../../PathHelp.js';
+import { getBaseFolder } from '../../PathHelp.js';
 
 const base = process.cwd();
 const baseR = `${base}/gen`;
@@ -165,7 +165,7 @@ function interfaceHandler(conf: SwaggerConfig): string {
 }
 
 function buildCon(conf: SwaggerConfig) {
-  const template = PathHelp(getBaseFolder(), '..', 'res', 'templates');
+  const template = Path.join(getBaseFolder(), '..', 'res', 'templates');
 
   const fix = fs.readFileSync(Path.join(template, 'fix.js'), 'utf-8');
   const funcTemo = fs.readFileSync(
@@ -220,7 +220,7 @@ function createPackage(name?: string, version?: string) {
       typescript: '5.9.3',
     },
     peerDependencies: {
-      '@grandlinex/base-con': '2.0.0',
+      '@grandlinex/base-con': '3.0.0',
       axios: '>=1.19.0',
       'form-data': '>=4.0.5',
     },
@@ -284,7 +284,7 @@ export default class SwaggerClient {
     writeMeta?: boolean;
   }) {
     const { name, version, writeMeta, conf } = options;
-    const template = PathHelp(getBaseFolder(), '..', 'res', 'templates');
+    const template = Path.join(getBaseFolder(), '..', 'res', 'templates');
     XUtil.createFolderBulk(baseR, baseGen);
     cp(Path.join(template, 'class'), 'index.ts');
     buildCon(conf);

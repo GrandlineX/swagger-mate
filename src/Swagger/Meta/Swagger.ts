@@ -1,6 +1,6 @@
 import 'reflect-metadata';
-import { ObjectLike } from '@grandlinex/core';
-import {
+import type { ObjectLike } from '@grandlinex/core';
+import type {
   SwaggerConfig,
   SwaggerConfigComponents,
   SwaggerPathInput,

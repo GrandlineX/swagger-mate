@@ -1,6 +1,6 @@
-import SwaggerUtil from './Swagger/SwaggerUtil.js';
-import SPathUtil from './Swagger/Path/SPathUtil.js';
 import SwaggerClient from './Swagger/Client/SwaggerClient.js';
+import SPathUtil from './Swagger/Path/SPathUtil.js';
+import SwaggerUtil from './Swagger/SwaggerUtil.js';
 
 export * from './Swagger/Path/ESchemaEditor.js';
 export * from './Swagger/annotation/index.js';

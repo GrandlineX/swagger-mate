@@ -1,7 +1,7 @@
 import 'reflect-metadata';
-import { CoreEntity, ObjectLike } from '@grandlinex/core';
-import { SSchemaEl, SwaggerRPathConf } from '../Meta/SwaggerTypes.js';
-import { HttpStatusTypes } from '../Meta/SwaggerTypesStatic.js';
+import { CoreEntity, type ObjectLike } from '@grandlinex/core';
+import type { SSchemaEl, SwaggerRPathConf } from '../Meta/SwaggerTypes.js';
+import type { HttpStatusTypes } from '../Meta/SwaggerTypesStatic.js';
 
 export enum ActionMode {
   'DEFAULT',

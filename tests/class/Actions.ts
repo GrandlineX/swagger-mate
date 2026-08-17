@@ -1,6 +1,6 @@
 // eslint-disable-next-line max-classes-per-file
 import { Entity01 } from './Entity.js';
-import { SPath, SPathUtil, SComponent, Route } from '../../index.js';
+import { SPath, SPathUtil, SComponent, Route } from '../../src';
 
 
 @SPath({

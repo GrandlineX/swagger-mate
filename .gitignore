@@ -20,10 +20,10 @@ data
 swagger.html
 /openapi.json
 gen
-src/tests/openapi.json
+tests/openapi.json
 /junit.xml
-src/tests/run2.ts
-src/tests/testSpecs/
+tests/run2.ts
+tests/testSpecs/
 /res/templates/class/BaseCon.ts
 /res/templates/class/NodeCon.ts
 /res/templates/class/FetchCon.ts

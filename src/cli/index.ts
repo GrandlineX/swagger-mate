@@ -5,9 +5,9 @@
 
 import * as fs from 'fs';
 import * as Path from 'path';
-import { ICoreKernel } from '@grandlinex/core';
-import SwaggerUtil from './Swagger/SwaggerUtil.js';
-import SwaggerClient from './Swagger/Client/SwaggerClient.js';
+import type { ICoreKernel } from '@grandlinex/core';
+import SwaggerUtil from '../Swagger/SwaggerUtil.js';
+import SwaggerClient from '../Swagger/Client/SwaggerClient.js';
 
 const arg = process.argv;
 const cwd = process.cwd();

@@ -1,19 +1,8 @@
-import Path from 'path';
-import * as process from 'process';
-
+// eslint-disable-next-line import/prefer-default-export
 export function getBaseFolder() {
-  const dir =
-    typeof __dirname !== 'undefined' ? __dirname : process.env.SM__DIRNAME;
+  const dir = import.meta.dirname;
   if (!dir) {
     throw new Error('Cant find base folder');
   }
   return dir;
-}
-
-export default function PathHelp(base: string, ...inp: string[]) {
-  const { env } = process;
-  if (env.dev) {
-    return Path.join(base, ...inp);
-  }
-  return Path.join(base, '..', ...inp);
 }

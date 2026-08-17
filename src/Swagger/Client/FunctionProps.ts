@@ -1,6 +1,6 @@
-import { isSwaggerRef, SwaggerRPathConf } from '../Meta/SwaggerTypes.js';
+import { isSwaggerRef, type SwaggerRPathConf } from '../Meta/SwaggerTypes.js';
 import { ifName, IFTag, typeByRef } from './ClientUtil.js';
-import { FunctionTemplateProps, reqBody } from './FunctionTemplate.js';
+import { type FunctionTemplateProps, reqBody } from './FunctionTemplate.js';
 
 function functionProps(
   route: string,

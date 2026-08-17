@@ -1,11 +1,11 @@
 import {
   CoreEntity,
-  DataType,
+  type DataType,
   getColumnMeta,
   getEntityMeta,
 } from '@grandlinex/core';
-import { SKey, SSchemaEl, SSchemaElObj } from '../Meta/SwaggerTypes.js';
-import { SDataType } from '../Meta/SwaggerTypesStatic.js';
+import type { SKey, SSchemaEl, SSchemaElObj } from '../Meta/SwaggerTypes.js';
+import type { SDataType } from '../Meta/SwaggerTypesStatic.js';
 
 function resolveDBType(dType: DataType): SDataType {
   switch (dType) {

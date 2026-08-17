@@ -1,4 +1,4 @@
-import { isSwaggerRef, SSchemaEl } from '../Meta/SwaggerTypes.js';
+import { isSwaggerRef, type SSchemaEl } from '../Meta/SwaggerTypes.js';
 
 export type IfMappingKeyType = {
   key: string;

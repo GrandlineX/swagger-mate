@@ -1,7 +1,7 @@
 import { CoreEntity, getEntityMeta, XUtil } from '@grandlinex/core';
 import map from './SUtilMap.js';
-import { HttpStatusTypes } from '../Meta/SwaggerTypesStatic.js';
-import {
+import type { HttpStatusTypes } from '../Meta/SwaggerTypesStatic.js';
+import type {
   SKey,
   SSchemaEl,
   SSchemaElObj,

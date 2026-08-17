@@ -7,10 +7,8 @@ docs
 docker-compose.yml
 jest.config.js
 package-lock.json
-data
 src
 tests
-scripts
 glconf.json
 site
 .eslintignore
@@ -18,7 +16,6 @@ site
 tsconfig.json
 .scannerwork
 sonar-project.properties
-coverage
 *.tgz
 *.iml
 .ncurc.json
@@ -29,4 +26,5 @@ openapi.json
 openapi.yml
 gen
 preBuild.js
-tsconfig-cjs.json
+tsdown.config.ts
+vitest.config.ts

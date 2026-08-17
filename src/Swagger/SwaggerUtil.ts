@@ -1,17 +1,17 @@
-import * as Path from 'path';
-import * as fs from 'fs';
-import jsyaml from 'js-yaml';
+import fs from 'fs';
+import { dump } from 'js-yaml';
 import {
   CMap,
   CoreLogChannel,
   DefaultLogger,
   instanceOfEntity,
-  ObjectLike,
+  type ObjectLike,
 } from '@grandlinex/core';
 import express from 'express';
 import { Server } from 'net';
 import * as process from 'process';
-import {
+import Path from 'node:path';
+import type {
   MergeInputType,
   SSchemaEl,
   SwaggerCompResponse,
@@ -24,8 +24,8 @@ import {
   SwaggerRPathTypes,
 } from './Meta/SwaggerTypes.js';
 import { getSComponent, getSPath, getSwaggerMeta } from './Meta/Swagger.js';
-import PathHelp, { getBaseFolder } from '../PathHelp.js';
-import { getRouteMeta, RouteData } from './annotation/index.js';
+import { getBaseFolder } from '../PathHelp.js';
+import { getRouteMeta, type RouteData } from './annotation/index.js';
 import { SPathUtil } from '../index.js';
 
 export default class SwaggerUtil {
@@ -45,7 +45,7 @@ export default class SwaggerUtil {
       fs.writeFileSync(p, JSON.stringify(conf, null, 2));
     } else {
       const y = Path.join(path || process.cwd(), 'openapi.yml');
-      fs.writeFileSync(y, jsyaml.dump(conf));
+      fs.writeFileSync(y, dump(conf));
     }
   }
 
@@ -81,7 +81,7 @@ export default class SwaggerUtil {
     const port = option?.port || 9000;
     const auth = option?.auth;
 
-    const resFiles = PathHelp(getBaseFolder(), '..', 'res', 'html', type);
+    const resFiles = Path.join(getBaseFolder(), '..', 'res', 'html', type);
     const key = auth ? `?auth=${auth}` : '';
     const app = express();
     app.use('/', express.static(resFiles));

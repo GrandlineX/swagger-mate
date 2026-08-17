@@ -1,6 +1,4 @@
-/* eslint-disable @typescript-eslint/ban-types */
-
-import {
+import type {
   HttpStatusTypes,
   SDataFormat,
   SDataType,
