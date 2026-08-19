@@ -1,6 +1,6 @@
 {
   "name": "@grandlinex/swagger-mate",
-  "version": "3.0.0-alpha.6",
+  "version": "3.0.0-alpha.9",
   "type": "module",
   "exports": {
     ".": {
@@ -46,8 +46,8 @@
     "swagger-mate-esm": "./dist/cli/index.mjs"
   },
   "dependencies": {
-    "@grandlinex/core": "3.0.0-alpha.6",
-    "@grandlinex/base-con": "3.0.0",
+    "@grandlinex/core": "3.0.0-alpha.9",
+    "@grandlinex/base-con": "3.0.1",
     "js-yaml": "5.3.0",
     "reflect-metadata": "0.2.2"
   },
