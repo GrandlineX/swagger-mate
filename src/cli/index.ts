@@ -15,8 +15,14 @@ const cwd = process.cwd();
 const ppid = process.env.CI_PIPELINE_IID;
 
 async function importKernel(path: string): Promise<ICoreKernel<any>> {
-  const DefaultClass = (await import(Path.join(cwd, path))).default;
-  return new DefaultClass();
+  try {
+    // eslint-disable-next-line
+    const DefaultClass = require(Path.join(cwd, path)).default;
+    return new DefaultClass();
+  } catch (e) {
+    const DefaultClass = (await import(Path.join(cwd, path))).default;
+    return new DefaultClass();
+  }
 }
 
 function runDebug(obj: any) {
