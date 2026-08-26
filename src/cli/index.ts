@@ -60,7 +60,7 @@ async function run() {
       SwaggerUtil.serveMeta(conf, {
         port: port ? parseInt(port, 10) : undefined,
         auth,
-        type: 'rapi-doc',
+        type: 'scalar',
       });
     }
     if (arg[arg.length - 2] === '--build') {

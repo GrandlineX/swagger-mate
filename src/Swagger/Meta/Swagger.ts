@@ -1,19 +1,22 @@
 import 'reflect-metadata';
 import type { ObjectLike } from '@grandlinex/core';
-import type {
-  SwaggerConfig,
-  SwaggerConfigComponents,
-  SwaggerPathInput,
-  SwaggerRPath,
+import {
+  OPENAPI_VERSION,
+  type SwaggerConfig,
+  type SwaggerConfigComponents,
+  type SwaggerConfigInput,
+  type SwaggerPathInput,
+  type SwaggerRPath,
 } from './SwaggerTypes.js';
 
 const swaggerKey = Symbol('swagger');
 const pathKey = Symbol('sPath');
 const compKey = Symbol('sComp');
 
-const Swagger = (config: SwaggerConfig): ClassDecorator => {
+const Swagger = (config: SwaggerConfigInput): ClassDecorator => {
   return (target) => {
-    Reflect.defineMetadata(swaggerKey, config, target.prototype);
+    const normalized: SwaggerConfig = { ...config, openapi: OPENAPI_VERSION };
+    Reflect.defineMetadata(swaggerKey, normalized, target.prototype);
   };
 };
 

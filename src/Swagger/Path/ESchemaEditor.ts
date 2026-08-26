@@ -31,6 +31,13 @@ function resolveDBType(dType: DataType): SDataType {
       throw Error('TypeNotSupported');
   }
 }
+function nullableType(
+  type: SDataType,
+  nullable?: boolean,
+): SDataType | SDataType[] {
+  return nullable ? [type, 'null'] : type;
+}
+
 export type ESchemaAddOption = {
   key: string;
   list?: boolean;
@@ -86,9 +93,8 @@ export class ESchemaEditor<T extends CoreEntity> {
       if (option.schema) {
         if (option.list) {
           this.data.properties[option.key] = {
-            type: 'array',
+            type: nullableType('array', option.nullable),
             items: option.schema,
-            nullable: option.nullable,
           };
         } else {
           this.data.properties[option.key] = option.schema;
@@ -99,7 +105,7 @@ export class ESchemaEditor<T extends CoreEntity> {
       } else if (option.entity) {
         const scheme = ESchemaEditor.fromEntity(option.entity).getSchema();
         if (option.nullable) {
-          scheme.nullable = true;
+          scheme.type = nullableType('object', true);
         }
         if (option.list) {
           this.data.properties[option.key] = {
@@ -172,8 +178,7 @@ export class ESchemaEditor<T extends CoreEntity> {
       if (cMeta && schema.properties) {
         schema.required!.push(k as string);
         schema.properties[k as string] = {
-          type: resolveDBType(cMeta.dataType),
-          nullable: cMeta.canBeNull,
+          type: nullableType(resolveDBType(cMeta.dataType), cMeta.canBeNull),
         };
       }
     });

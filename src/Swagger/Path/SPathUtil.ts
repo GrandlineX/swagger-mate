@@ -61,7 +61,7 @@ export default class SPathUtil {
             properties: {
               file: {
                 type: 'string',
-                format: 'binary',
+                contentMediaType: 'application/octet-stream',
                 description: 'File to upload',
               },
             },

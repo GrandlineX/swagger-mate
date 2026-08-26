@@ -11,17 +11,18 @@ import express from 'express';
 import { Server } from 'net';
 import * as process from 'process';
 import Path from 'node:path';
-import type {
-  MergeInputType,
-  SSchemaEl,
-  SwaggerCompResponse,
-  SwaggerComSecuritySchemes,
-  SwaggerConfig,
-  SwaggerConfigComponents,
-  SwaggerPathInput,
-  SwaggerRPath,
-  SwaggerRPathConf,
-  SwaggerRPathTypes,
+import {
+  OPENAPI_VERSION,
+  type MergeInputType,
+  type SSchemaEl,
+  type SwaggerCompResponse,
+  type SwaggerComSecuritySchemes,
+  type SwaggerConfig,
+  type SwaggerConfigComponents,
+  type SwaggerPathInput,
+  type SwaggerRPath,
+  type SwaggerRPathConf,
+  type SwaggerRPathTypes,
 } from './Meta/SwaggerTypes.js';
 import { getSComponent, getSPath, getSwaggerMeta } from './Meta/Swagger.js';
 import { getBaseFolder } from '../PathHelp.js';
@@ -40,12 +41,13 @@ export default class SwaggerUtil {
   }
 
   static writeMeta(conf: SwaggerConfig, kind: 'JSON' | 'YAML', path?: string) {
+    const out: SwaggerConfig = { ...conf, openapi: OPENAPI_VERSION };
     if (kind === 'JSON') {
       const p = Path.join(path || process.cwd(), 'openapi.json');
-      fs.writeFileSync(p, JSON.stringify(conf, null, 2));
+      fs.writeFileSync(p, JSON.stringify(out, null, 2));
     } else {
       const y = Path.join(path || process.cwd(), 'openapi.yml');
-      fs.writeFileSync(y, dump(conf));
+      fs.writeFileSync(y, dump(out));
     }
   }
 
@@ -72,7 +74,7 @@ export default class SwaggerUtil {
   static async serveMeta(
     conf: SwaggerConfig,
     option?: {
-      type?: 'swagger-ui' | 'rapi-doc';
+      type?: 'swagger-ui' | 'scalar';
       port?: number;
       auth?: string;
     },
@@ -83,10 +85,11 @@ export default class SwaggerUtil {
 
     const resFiles = Path.join(getBaseFolder(), '..', 'res', 'html', type);
     const key = auth ? `?auth=${auth}` : '';
+    const spec: SwaggerConfig = { ...conf, openapi: OPENAPI_VERSION };
     const app = express();
     app.use('/', express.static(resFiles));
     app.get('/spec', (req, res) => {
-      res.status(200).send(conf);
+      res.status(200).send(spec);
     });
 
     return new Promise<Server | null>((resolve, reject) => {
@@ -212,6 +215,11 @@ export default class SwaggerUtil {
           post: conf,
         };
         break;
+      case 'QUERY':
+        path[convertedPath] = {
+          query: conf,
+        };
+        break;
       case 'GET':
         path[convertedPath] = {
           get: conf,
@@ -233,6 +241,7 @@ export default class SwaggerUtil {
           patch: { ...conf },
           post: { ...conf },
           delete: { ...conf },
+          query: { ...conf },
         };
         break;
       default:
@@ -293,6 +302,7 @@ export default class SwaggerUtil {
     data: SwaggerConfig[],
   ): SwaggerConfig {
     const out: SwaggerConfig = root;
+    out.openapi = OPENAPI_VERSION;
     const path = new CMap<string, SwaggerRPathTypes>();
     const compSecurity = new CMap<string, SwaggerComSecuritySchemes>();
     const compSchema = new CMap<string, SSchemaEl>();

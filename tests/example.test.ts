@@ -8,6 +8,10 @@ import {
   SwaggerUtil,
   SwaggerClient,
   getSComponent,
+  Swagger,
+  ESchemaEditor,
+  OPENAPI_VERSION,
+  type SwaggerConfig,
 } from '../src/index.js';
 import Root from './class/Root.js';
 import {ActonOne, ActonTwo, ActonThree, ActonFour, ActonFive, ActonSix} from './class/Actions.js';
@@ -42,6 +46,35 @@ describe('MetaValidation', () => {
   });
   test('schema', () => {
     expect(SPathUtil.entityResponse(new Entity01())).not.toBeNull();
+  });
+});
+
+@Swagger({
+  info: { title: 'NoVersion', version: '0.0.1' },
+  paths: {},
+})
+class NoVersionRoot {}
+
+describe('OpenAPI 3.2.0', () => {
+  test('injects version when omitted', () => {
+    const meta = SwaggerUtil.metaExtractor(new NoVersionRoot(), false);
+    expect(meta?.openapi).toBe(OPENAPI_VERSION);
+  });
+
+  test('mergeConfig normalizes a legacy 3.0.3 spec', () => {
+    const legacy = {
+      openapi: '3.0.3',
+      info: { title: 'Legacy', version: '0.0.1' },
+      paths: {},
+    } as unknown as SwaggerConfig;
+    expect(SwaggerUtil.mergeConfig(legacy, []).openapi).toBe(OPENAPI_VERSION);
+  });
+
+  test('entity schema uses type arrays instead of nullable', () => {
+    const schema = ESchemaEditor.schemaFromEntity(new Entity01());
+    expect(JSON.stringify(schema)).not.toContain('nullable');
+    expect(schema?.properties?.count).toEqual({ type: ['integer', 'null'] });
+    expect(schema?.properties?.title).toEqual({ type: 'string' });
   });
 });
 

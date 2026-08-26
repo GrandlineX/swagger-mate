@@ -5,7 +5,7 @@ import { Swagger , SPathUtil} from "../../src";
     title: 'KernelTest',
     version: '0.1.0',
   },
-  openapi: '3.0.3',
+  openapi: '3.2.0',
   servers: [
     {
       url: 'http://localhost:9257',

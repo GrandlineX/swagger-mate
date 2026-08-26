@@ -1,26 +1,27 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>GrandLineX Swagger UI</title>
-    <link rel="stylesheet" type="text/css" href="./swagger-ui.css">
-    <style>
-        .download-url-wrapper{
-            visibility: hidden;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>GrandLineX API</title>
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.32.14/swagger-ui.css" />
+
 </head>
 <body>
 
+
+
 <div id="swagger-ui"></div>
 
-<script src="./swagger-ui-standalone-preset.js"></script>
-<script src="./swagger-ui-bundle.js"></script>
+<script src="https://unpkg.com/swagger-ui-dist@5.32.14/swagger-ui-bundle.js" crossorigin></script>
+<script src="https://unpkg.com/swagger-ui-dist@5.32.14/swagger-ui-standalone-preset.js" crossorigin></script>
 
 <script>
     window.onload = function() {
         // Build a system
-        const urlParams = new URLSearchParams(window.location.search);
+        const HTTP_METHODS = ["get", "put", "post", "delete", "options", "head", "patch", "trace", "query"];
+
         const url= "/spec"
         const ui = SwaggerUIBundle({
             url,
@@ -43,6 +44,7 @@
             displayRequestDuration: true,
             showExtensions: true,
             requestSnippetsEnabled: true,
+            supportedSubmitMethods: HTTP_METHODS,
             requestSnippets:{
                 generators: {
                     curl_bash: {

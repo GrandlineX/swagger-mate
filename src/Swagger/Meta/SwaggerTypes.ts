@@ -1,9 +1,13 @@
 import type {
   HttpStatusTypes,
+  SContentEncoding,
   SDataFormat,
   SDataType,
   SMediaType,
 } from './SwaggerTypesStatic.js';
+
+export const OPENAPI_VERSION = '3.2.0';
+export type OpenApiVersion = typeof OPENAPI_VERSION;
 
 export type SwaggerPathInput = {
   path: SwaggerRPath;
@@ -56,6 +60,7 @@ export interface SwaggerRPathTypes {
   post?: SwaggerRPathConf;
   patch?: SwaggerRPathConf;
   delete?: SwaggerRPathConf;
+  query?: SwaggerRPathConf;
 }
 
 export interface SwaggerRInfoLicence {
@@ -77,9 +82,15 @@ export interface SwaggerRInfo {
   license?: SwaggerRInfoLicence;
 }
 export type SSchemaElObj = {
-  type: SDataType;
-  example?: string;
+  type: SDataType | SDataType[];
+  /**
+   * @deprecated Deprecated since OpenAPI 3.1, use {@link SSchemaElObj.examples} instead.
+   */
+  example?: unknown;
+  examples?: unknown[];
   format?: SDataFormat;
+  contentMediaType?: SMediaType;
+  contentEncoding?: SContentEncoding;
   description?: string;
   properties?: {
     [key: string]: SSchemaEl;
@@ -87,7 +98,6 @@ export type SSchemaElObj = {
   items?: SSchemaEl;
   required?: string[];
   enum?: string[];
-  nullable?: boolean;
   deprecated?: boolean;
 };
 export type SSchemaEl = SSchemaElObj | SwaggerRRef;
@@ -120,7 +130,7 @@ export interface SwaggerConfigComponents {
 }
 
 export interface SwaggerConfig {
-  openapi: string;
+  openapi: OpenApiVersion;
   info: SwaggerRInfo;
   servers?: SwaggerRServer[];
   paths: SwaggerRPath;
@@ -128,6 +138,14 @@ export interface SwaggerConfig {
   tags?: string[];
   components?: SwaggerConfigComponents;
 }
+
+/**
+ * Caller facing shape of {@link SwaggerConfig}. `openapi` may be omitted because
+ * swagger-mate always normalizes it to {@link OPENAPI_VERSION}.
+ */
+export type SwaggerConfigInput = Omit<SwaggerConfig, 'openapi'> & {
+  openapi?: OpenApiVersion;
+};
 
 export interface MergeInputType {
   path: SwaggerPathInput | undefined;

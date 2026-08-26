@@ -1,4 +1,26 @@
-import { isSwaggerRef, type SSchemaEl } from '../Meta/SwaggerTypes.js';
+import {
+  isSwaggerRef,
+  type SSchemaEl,
+  type SSchemaElObj,
+} from '../Meta/SwaggerTypes.js';
+import type { SDataType } from '../Meta/SwaggerTypesStatic.js';
+
+/**
+ * Splits a JSON Schema 2020-12 `type` into its base type and nullability,
+ * so `['string','null']` maps back onto the generator's `string | null`.
+ */
+function baseType(schema: SSchemaElObj): {
+  type: SDataType | undefined;
+  nullable: boolean;
+} {
+  if (!Array.isArray(schema.type)) {
+    return { type: schema.type, nullable: false };
+  }
+  return {
+    type: schema.type.find((t) => t !== 'null'),
+    nullable: schema.type.includes('null'),
+  };
+}
 
 export type IfMappingKeyType = {
   key: string;
@@ -120,7 +142,7 @@ export function transformInterface(
   };
   let keys: null | string[] = null;
   if (!isSwaggerRef(schema)) {
-    switch (schema.type) {
+    switch (baseType(schema).type) {
       case 'object':
         if (schema.properties) {
           keys = Object.keys(schema.properties || {});
@@ -129,9 +151,9 @@ export function transformInterface(
             const isRequired = schema.required && schema.required.includes(key);
 
             if (!isSwaggerRef(prop)) {
-              const nullable = prop.nullable ?? false;
+              const { type: propType, nullable } = baseType(prop);
               const deprecated = prop.deprecated ?? false;
-              switch (prop.type) {
+              switch (propType) {
                 case 'number':
                 case 'integer':
                   cur.keys.push({
@@ -222,7 +244,7 @@ export function transformInterface(
                 key,
                 type: typeByRef(prop.$ref),
                 required: isRequired,
-                nullable: schema.nullable ?? false,
+                nullable: false,
               });
             }
           }

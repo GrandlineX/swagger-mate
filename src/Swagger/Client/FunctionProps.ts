@@ -4,7 +4,7 @@ import { type FunctionTemplateProps, reqBody } from './FunctionTemplate.js';
 
 function functionProps(
   route: string,
-  t: 'get' | 'post' | 'patch' | 'delete' | 'update',
+  t: 'get' | 'post' | 'patch' | 'delete' | 'update' | 'query',
   cur: SwaggerRPathConf,
 ): FunctionTemplateProps {
   const comments: string[] = [];

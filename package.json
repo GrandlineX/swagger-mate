@@ -1,6 +1,6 @@
 {
   "name": "@grandlinex/swagger-mate",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "type": "module",
   "exports": {
     ".": {
@@ -33,7 +33,7 @@
     "build": "tsdown",
     "dev": "tsdown --watch",
     "typecheck": "tsc --noEmit",
-    "run": "tsx src/cli.ts",
+    "run": "tsx src/cli/index.ts",
     "dev-run": "tsx tests/run.ts",
     "lint": "eslint src",
     "test": "vitest run",
@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "@grandlinex/core": "3.0.0",
-    "@grandlinex/base-con": "3.0.1",
+    "@grandlinex/base-con": "3.1.0",
     "js-yaml": "5.3.0",
     "reflect-metadata": "0.2.2"
   },

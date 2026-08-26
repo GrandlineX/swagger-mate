@@ -69,17 +69,19 @@ ENV variables
 
 ## Define types
 
+swagger-mate always emits OpenAPI **3.2.0**. The `openapi` field is optional and is
+normalized to `3.2.0` on every output, so it can be omitted.
+
 ### Kernel
 
 ```typescript
 import { SPathUtil, Swagger } from '@grandlinex/swagger-mate';
-// OpenApi 3.0.3 - Root Api definition
+// OpenApi 3.2.0 - Root Api definition
 @Swagger({
   info: {
     title: 'KernelTest',
     version: '0.1.0', // Version (optional) will be read from package.json
   },
-  openapi: '3.0.3',
   servers: [
     {
       url: 'http://localhost:9257',
@@ -121,7 +123,7 @@ export default class SomeKernel {}
 ```typescript
 import { SPathUtil, Swagger } from '@grandlinex/swagger-mate';
 
-// OpenApi 3.0.3 - Patch definition
+// OpenApi 3.2.0 - Patch definition
 @SPath({
     '/test': {
         get: {

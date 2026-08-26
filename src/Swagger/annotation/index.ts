@@ -10,7 +10,7 @@ export enum ActionMode {
 }
 const routeKey = Symbol('route');
 
-export type ActionTypes = 'POST' | 'GET' | 'USE' | 'PATCH' | 'DELETE';
+export type ActionTypes = 'POST' | 'GET' | 'USE' | 'PATCH' | 'DELETE' | 'QUERY';
 /**
  * LIST - Response is an array of items
  * SINGLE - Response is a single item (default)

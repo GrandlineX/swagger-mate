@@ -16,14 +16,20 @@ export type SMediaType =
   | 'image/gif'
   | 'image/webp';
 
-export type SDataFormat = 'binary' | 'base64' | 'uuid';
+export type SDataFormat = 'uuid';
+export type SContentEncoding =
+  | 'base64'
+  | 'base64url'
+  | 'quoted-printable'
+  | 'binary';
 export type SDataType =
   | 'integer'
   | 'number'
   | 'string'
   | 'boolean'
   | 'array'
-  | 'object';
+  | 'object'
+  | 'null';
 
 export type HttpStatusTypes =
   | '100'

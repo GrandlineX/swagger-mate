@@ -220,7 +220,7 @@ function createPackage(name?: string, version?: string) {
       typescript: '5.9.3',
     },
     peerDependencies: {
-      '@grandlinex/base-con': '3.0.1',
+      '@grandlinex/base-con': '3.1.0',
       axios: '>=1.19.0',
       'form-data': '>=4.0.5',
     },

@@ -152,21 +152,20 @@ export class ActonFive {}
          ...SPathUtil.schemaEntryGen(new Entity01()),
     }
 })
-@Route("POST",'/api/test2/:id',{
-    operationId: 'postData2',
+@Route("QUERY",'/api/test2/dev',{
+    operationId: 'queryData2',
     description: 'upload data2',
     summary: 'Description summary',
     requestSchema: {
-        type: 'string'
+        type:"object",
+        properties: {
+            page: {
+                type: ["number", "null"]
+            }
+        },
+        required:["page"]
     },
     responseSchema: new Entity01(),
-    parameters: [
-        {
-            in:"path",
-            name:"id",
-            required:true,
-        }
-    ],
     responseType: "LIST",
     responseCodes: ['200', '400', '500'],
 })
