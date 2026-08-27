@@ -62,8 +62,22 @@ async function run() {
         auth,
         type: 'scalar',
       });
-    }
-    if (arg[arg.length - 2] === '--build') {
+    } else if (arg[arg.length - 2] === '--serve') {
+      console.log('Serving Swagger Meta');
+      const auth = process.env.SW_AUTH || undefined;
+      const port = process.env.SW_PORT || undefined;
+      const type = arg[arg.length - 1];
+      if (type !== 'scalar' && type !== 'swagger-ui') {
+        throw new Error(
+          'Invalid type for --serve. Must be "scalar" or "swagger-ui"',
+        );
+      }
+      SwaggerUtil.serveMeta(conf, {
+        port: port ? parseInt(port, 10) : undefined,
+        auth,
+        type,
+      });
+    } else if (arg[arg.length - 2] === '--build') {
       console.log('Building Swagger Meta');
       switch (arg[arg.length - 1]) {
         case '--main':
