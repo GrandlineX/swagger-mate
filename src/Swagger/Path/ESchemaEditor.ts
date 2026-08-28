@@ -4,7 +4,7 @@ import {
   getColumnMeta,
   getEntityMeta,
 } from '@grandlinex/core';
-import type { SKey, SSchemaEl, SSchemaElObj } from '../Meta/SwaggerTypes.js';
+import type { SKey, SSchemaElObj, SwaggerRRef } from '../Meta/SwaggerTypes.js';
 import type { SDataType } from '../Meta/SwaggerTypesStatic.js';
 
 function resolveDBType(dType: DataType): SDataType {
@@ -32,20 +32,49 @@ function resolveDBType(dType: DataType): SDataType {
   }
 }
 function nullableType(
-  type: SDataType,
+  type: SDataType | SDataType[],
   nullable?: boolean,
 ): SDataType | SDataType[] {
+  if (Array.isArray(type)) {
+    if (type.includes('null')) {
+      return type;
+    }
+    return nullable ? [...type, 'null'] : type;
+  }
+  if (type === 'null') {
+    return type;
+  }
   return nullable ? [type, 'null'] : type;
 }
 
-export type ESchemaAddOption = {
+export type ESchemaAddOptionEntity = {
   key: string;
   list?: boolean;
-  entity?: CoreEntity;
-  schema?: SSchemaEl;
+  entity: CoreEntity;
   required?: boolean;
   nullable?: boolean;
 };
+export type ESchemaAddOptionSchema = {
+  key: string;
+  list?: boolean;
+  schema: SSchemaElObj;
+  required?: boolean;
+  nullable?: boolean;
+};
+export type ESchemaAddOptionRef = {
+  key: string;
+  list?: boolean;
+  schema: SwaggerRRef;
+  required?: boolean;
+};
+export type ESchemaAddOption =
+  | ESchemaAddOptionEntity
+  | ESchemaAddOptionSchema
+  | ESchemaAddOptionRef;
+
+function isRefOption(u: ESchemaAddOption): u is ESchemaAddOptionRef {
+  return 'schema' in u && '$ref' in u.schema;
+}
 export class ESchemaEditor<T extends CoreEntity> {
   private data: SSchemaElObj;
 
@@ -90,19 +119,32 @@ export class ESchemaEditor<T extends CoreEntity> {
       return this;
     }
     for (const option of options) {
-      if (option.schema) {
-        if (option.list) {
+      if ('schema' in option) {
+        if (isRefOption(option)) {
+          if (option.list) {
+            this.data.properties[option.key] = {
+              type: 'array',
+              items: option.schema,
+            };
+          } else {
+            this.data.properties[option.key] = option.schema;
+          }
+        } else if (option.list) {
           this.data.properties[option.key] = {
             type: nullableType('array', option.nullable),
             items: option.schema,
           };
         } else {
-          this.data.properties[option.key] = option.schema;
+          this.data.properties[option.key] = {
+            ...option.schema,
+            type: nullableType(option.schema.type, option.nullable),
+          };
         }
+
         if (option.required) {
           this.data.required = [...(this.data.required || []), option.key];
         }
-      } else if (option.entity) {
+      } else {
         const scheme = ESchemaEditor.fromEntity(option.entity).getSchema();
         if (option.nullable) {
           scheme.type = nullableType('object', true);
