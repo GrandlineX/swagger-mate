@@ -12,6 +12,7 @@ import {
   functionTemplate,
 } from './FunctionTemplate.js';
 import { interfaceTemplate } from './InterfaceTemplate.js';
+import { dependencies } from '../../../package.json';
 import {
   IFTag,
   transformFormInterface,
@@ -220,7 +221,7 @@ function createPackage(name?: string, version?: string) {
       typescript: '5.9.3',
     },
     peerDependencies: {
-      '@grandlinex/base-con': '3.1.0',
+      '@grandlinex/base-con': dependencies['@grandlinex/base-con'],
       axios: '>=1.19.0',
       'form-data': '>=4.0.5',
     },
