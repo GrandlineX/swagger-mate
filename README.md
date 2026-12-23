@@ -16,8 +16,7 @@
 
 Part of [GrandLineX](https://www.grandlinex.com/), a modular TypeScript framework for servers and desktop apps.
 
-> **Version 4 is an alpha version.** Install it with the tag `alpha`, without it npm installs
-> the latest stable version. All GrandLineX packages need the same major and minor version.
+All GrandLineX packages in a project need the same major and minor version.
 
 - Decorators such as `@Route` describe your routes
 - Writes `openapi.json` in OpenAPI 3.2.0
@@ -26,7 +25,7 @@ Part of [GrandLineX](https://www.grandlinex.com/), a modular TypeScript framewor
 ## Install
 
 ```sh
-npm install -D @grandlinex/swagger-mate@alpha
+npm install -D @grandlinex/swagger-mate
 ```
 
 The decorators also come with `@grandlinex/kernel`.
