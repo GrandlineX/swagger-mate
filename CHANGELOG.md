@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+### Changed
+- The npm package no longer contains `CHANGELOG.md` and `MIGRATION.md`, both files are in the repository
+
 ## [4.0.0-alpha.1] - Unreleased
 ### Added
 - `glx.pathPrefix` in the `package.json` and `--prefix /path` put a path in front of all routes, for example for a service behind a gateway. `SwaggerUtil.withPathPrefix` does the same in code
