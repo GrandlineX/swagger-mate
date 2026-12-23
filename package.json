@@ -28,7 +28,7 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.cts",
-  "description": "GrandLineX Swagger-Mate Project",
+  "description": "Route decorators, OpenAPI files and generated API clients for GrandLineX",
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
@@ -78,5 +78,24 @@
     "typedoc": "0.28.20",
     "typescript": "6.0.3",
     "vitest": "4.1.10"
-  }
+  },
+  "homepage": "https://www.grandlinex.com/docs/packages/swagger-mate/",
+  "bugs": {
+    "url": "https://github.com/GrandlineX/swagger-mate/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GrandlineX/swagger-mate.git"
+  },
+  "license": "BSD-3-Clause",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "typescript",
+    "openapi",
+    "swagger",
+    "api-client",
+    "grandlinex"
+  ]
 }

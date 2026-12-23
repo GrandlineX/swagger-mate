@@ -1,5 +1,12 @@
 # Migration
 
+## From 3.0 to 4.0
+
+Update `@grandlinex/core`, `@grandlinex/kernel` and `@grandlinex/swagger-mate` together, they
+need the same version. Then create your API clients again.
+
+You no longer have to install `reflect-metadata` by hand to build a client.
+
 ## From 2.0 to 3.0
 
 ### Schemas
