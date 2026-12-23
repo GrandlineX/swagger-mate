@@ -2,6 +2,8 @@
 All notable changes to this project will be documented in this file.
 
 ## [4.0.0-alpha.1] - Unreleased
+### Added
+- `permission` in `@Route`: the answer 403 is part of the OpenAPI file. The kernel checks the permissions
 ### Changed
 - Breaking: needs exactly `@grandlinex/core` and `@grandlinex/base-con` 4.0.0-alpha.1
 - Generated clients ask for the version of `@grandlinex/base-con` that `swagger-mate` uses itself

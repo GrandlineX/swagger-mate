@@ -194,6 +194,12 @@ export default class SwaggerUtil {
       if (!conf.responses) {
         conf.responses = SPathUtil.defaultResponse('200');
       }
+      if (route.meta.permission?.length) {
+        conf.responses = {
+          ...SPathUtil.defaultResponse('403'),
+          ...conf.responses,
+        };
+      }
     }
 
     const convertedPath =

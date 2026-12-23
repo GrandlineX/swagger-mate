@@ -20,6 +20,11 @@ export type ResponseRequestTypes = 'LIST' | 'SINGLE';
 export type RouteMeta = {
   pathOverride?: string;
   mode?: ActionMode;
+  /**
+   * Permissions of the user, all of them are needed. The kernel answers with 403
+   * otherwise. Not possible for public routes.
+   */
+  permission?: string[];
   requestSchema?: SSchemaEl | CoreEntity | string;
   responseSchema?: SSchemaEl | CoreEntity | string;
   requestType?: ResponseRequestTypes;

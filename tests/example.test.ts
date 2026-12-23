@@ -12,6 +12,7 @@ import {
   Swagger,
   ESchemaEditor,
   OPENAPI_VERSION,
+  type RouteMeta,
   type SwaggerConfig,
 } from '../src/index.js';
 import Root from './class/Root.js';
@@ -122,5 +123,35 @@ describe('WebInterface', () => {
     if (app) {
       app.close();
     }
+  });
+});
+
+describe('permission', () => {
+  const meta = (responses?: RouteMeta['responses']) =>
+    SwaggerUtil.routeToSwaggerPath({
+      type: 'GET',
+      path: '/admin',
+      meta: { permission: ['admin'], responses },
+    })['/admin'].get?.responses;
+
+  test('adds the answer 403', () => {
+    expect(Object.keys(meta()!)).toEqual(['200', '403']);
+  });
+
+  test('keeps an answer of your own and does not change it', () => {
+    const own = { '200': { description: 'a' }, '403': { description: 'b' } };
+    expect(meta(own)).toEqual(own);
+    const list = { '200': { description: 'a' } };
+    expect(Object.keys(meta(list)!)).toEqual(['200', '403']);
+    expect(Object.keys(list)).toEqual(['200']);
+  });
+
+  test('a route without permissions stays as it is', () => {
+    const { responses } = SwaggerUtil.routeToSwaggerPath({
+      type: 'GET',
+      path: '/open',
+      meta: { permission: [] },
+    })['/open'].get!;
+    expect(Object.keys(responses!)).toEqual(['200']);
   });
 });
