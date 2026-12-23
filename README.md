@@ -137,3 +137,20 @@ import { SPathUtil, Swagger } from '@grandlinex/swagger-mate';
 export default class SomeBaseApiAction {}
 
 ```
+
+## Path prefix
+
+If a gateway serves your app under another path, put it in front of all routes in the
+OpenAPI file and the generated client:
+
+```json
+{
+  "glx": {
+    "kernel": "dist/AppKernel.js",
+    "pathPrefix": "/s/shop"
+  }
+}
+```
+
+`swagger-mate --prefix /s/shop` does the same and counts more than the `package.json`. The
+routes of the app itself stay as they are.

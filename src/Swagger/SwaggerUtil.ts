@@ -255,6 +255,24 @@ export default class SwaggerUtil {
     return path;
   }
 
+  /**
+   * Put a path in front of all routes, for example for a service behind a gateway
+   * @param prefix such as `/shop`. Slashes at both ends do not matter, an empty one changes nothing.
+   * @returns a new configuration
+   */
+  static withPathPrefix(conf: SwaggerConfig, prefix: string): SwaggerConfig {
+    const parts = prefix.split('/').filter((el) => el !== '');
+    if (parts.length === 0) {
+      return conf;
+    }
+    const start = `/${parts.join('/')}`;
+    const paths: SwaggerConfig['paths'] = {};
+    Object.entries(conf.paths ?? {}).forEach(([path, value]) => {
+      paths[`${start}${path.startsWith('/') ? '' : '/'}${path}`] = value;
+    });
+    return { ...conf, paths };
+  }
+
   static merge(root: SwaggerConfig, data: MergeInputType[]): SwaggerConfig {
     const out: SwaggerConfig = {
       ...root,

@@ -17,6 +17,7 @@ import {
 } from '../src/index.js';
 import Root from './class/Root.js';
 import {ActonOne, ActonTwo, ActonThree, ActonFour, ActonFive, ActonSix} from './class/Actions.js';
+import { readArgs } from '../src/cli/args.js';
 import { Entity01 } from './class/Entity.js';
 
 const root = new Root();
@@ -153,5 +154,51 @@ describe('permission', () => {
       meta: { permission: [] },
     })['/open'].get!;
     expect(Object.keys(responses!)).toEqual(['200']);
+  });
+});
+
+describe('path prefix', () => {
+  const conf: SwaggerConfig = {
+    openapi: OPENAPI_VERSION,
+    info: { title: 'Shop', version: '1.0.0' },
+    paths: { '/card': { get: { operationId: 'getCard' } }, '/': {} },
+  };
+
+  test.each(['/s/shop', 's/shop', '/s/shop/', '//s//shop//'])(
+    'puts %s in front of all paths',
+    (prefix) => {
+      const result = SwaggerUtil.withPathPrefix(conf, prefix);
+      expect(Object.keys(result.paths)).toEqual(['/s/shop/card', '/s/shop/']);
+      expect(result.paths['/s/shop/card']).toBe(conf.paths['/card']);
+      expect(result.info).toBe(conf.info);
+      expect(Object.keys(conf.paths)).toEqual(['/card', '/']);
+    },
+  );
+
+  test.each(['', '/'])('"%s" changes nothing', (prefix) => {
+    expect(SwaggerUtil.withPathPrefix(conf, prefix)).toEqual(conf);
+  });
+
+  test('the argument counts more than the package.json', () => {
+    expect(readArgs(['--build', '--main'], '/a')).toEqual({
+      prefix: '/a',
+      rest: ['--build', '--main'],
+    });
+    expect(readArgs(['--prefix', '/b', '--serve'], '/a')).toEqual({
+      prefix: '/b',
+      rest: ['--serve'],
+    });
+    expect(readArgs(['--serve', 'scalar', '--prefix=/b'])).toEqual({
+      prefix: '/b',
+      rest: ['--serve', 'scalar'],
+    });
+    expect(readArgs(['--prefix='], '/a').prefix).toBe('');
+    expect(readArgs([]).prefix).toBe('');
+  });
+
+  test('refuses a missing or wrong value', () => {
+    expect(() => readArgs(['--prefix'])).toThrow('needs a path');
+    expect(() => readArgs(['--prefix', '--serve'])).toThrow('needs a path');
+    expect(() => readArgs([], 5)).toThrow('must be a text');
   });
 });

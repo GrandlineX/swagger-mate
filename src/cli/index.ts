@@ -8,8 +8,8 @@ import * as Path from 'path';
 import type { ICoreKernel } from '@grandlinex/core';
 import SwaggerUtil from '../Swagger/SwaggerUtil.js';
 import SwaggerClient from '../Swagger/Client/SwaggerClient.js';
+import { readArgs } from './args.js';
 
-const arg = process.argv;
 const cwd = process.cwd();
 
 const ppid = process.env.CI_PIPELINE_IID;
@@ -41,16 +41,20 @@ async function run() {
     throw new Error('No Kernel defined in package.json [glx.kernel]');
   }
   console.log(`Importing Kernel @ ${kPath}`);
-  const [param01] = arg.slice(2);
-  console.log(`Args: ${param01}`);
+  const { prefix, rest: arg } = readArgs(
+    process.argv.slice(2),
+    pkg.glx.pathPrefix,
+  );
+  console.log(`Args: ${arg[0]}`);
   const kernel = await importKernel(kPath);
 
-  const conf = SwaggerUtil.metaExtractor(
+  const meta = SwaggerUtil.metaExtractor(
     kernel,
     true,
     ...kernel.getActionList(true),
   );
-  if (conf) {
+  if (meta) {
+    const conf = SwaggerUtil.withPathPrefix(meta, prefix);
     SwaggerUtil.writeMeta(conf, 'JSON');
     if (arg[arg.length - 1] === '--serve') {
       console.log('Serving Swagger Meta');
