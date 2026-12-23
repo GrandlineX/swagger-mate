@@ -1,0 +1,43 @@
+# Changelog
+All notable changes to this project will be documented in this file.
+
+## [3.0.3] - 2026-08-28
+### Added
+- The HTTP method `QUERY`
+- `examples`, `contentMediaType`, `contentEncoding` and lists of types in schemas
+- `ESchemaEditor` accepts references as properties
+- `--serve scalar` and `--serve swagger-ui`
+### Changed
+- Breaking: writes OpenAPI 3.2.0, also if `@Swagger` names another version
+- Breaking: `nullable: true` in a schema is replaced by `type: ['string', 'null']`
+- Breaking: the formats `binary` and `base64` are replaced by `contentEncoding`
+- `openapi` in `@Swagger` is optional
+
+## [3.0.1] - 2026-08-23
+### Fixed
+- The command also loads kernels that are compiled to CommonJS
+
+## [3.0.0] - 2026-08-22
+Contains breaking changes, see [MIGRATION.md](MIGRATION.md).
+### Added
+- The command can be imported as `@grandlinex/swagger-mate/cli`
+### Changed
+- Breaking: `--serve` shows the API with Scalar instead of RapiDoc
+- Breaking: generated clients need a server with kernel 3
+- Update core to 3.0.0 and js-yaml to 5
+### Removed
+- Breaking: RapiDoc, the type `rapi-doc` of `serveMeta`
+
+## [2.0.0] - 2026-06-02
+### Added
+- `deprecated` for routes and properties, also in generated clients
+- `enum` becomes a union type in generated clients
+- More content types
+### Changed
+- Update core and base-con to 2.0.0
+### Fixed
+- `serveMeta` reports an error if the port is in use
+- A missing template ends the generator with an error
+
+## Older versions
+See the Git history.
