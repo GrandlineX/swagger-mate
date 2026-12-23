@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - Breaking: needs exactly `@grandlinex/core` and `@grandlinex/base-con` 4.0.0-alpha.1
 - Generated clients ask for the version of `@grandlinex/base-con` that `swagger-mate` uses itself
+### Fixed
+- Generated clients can be built without installing `reflect-metadata` by hand
 
 ## [3.0.3] - 2026-08-28
 ### Added

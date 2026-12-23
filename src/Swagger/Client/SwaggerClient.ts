@@ -253,7 +253,7 @@ function createPackage(name?: string, version?: string) {
         emitDecoratorMetadata: true,
         skipLibCheck: true,
         forceConsistentCasingInFileNames: true,
-        types: ['reflect-metadata', 'node'],
+        types: ['node'],
       },
       exclude: ['node_modules', 'dist'],
       ...(module

@@ -1,4 +1,5 @@
 import { describe ,expect ,test } from "vitest"
+import { readFileSync } from 'node:fs';
 import { Server } from 'net';
 import axios from 'axios';
 import {
@@ -86,6 +87,15 @@ describe('Client Gen', () => {
     if (meta) {
       SwaggerClient.genAPICConnector({conf: meta});
     }
+  });
+  test.each(['tsconfig.json', 'tsconfig-cjs.json'])('%s needs only types the package has', (file) => {
+    const read = (name: string) => JSON.parse(readFileSync(`gen/${name}`, 'utf8'));
+    const { devDependencies, peerDependencies } = read('package.json');
+    const known = Object.keys({ ...devDependencies, ...peerDependencies });
+    const missing = read(file).compilerOptions.types.filter(
+      (name: string) => !known.includes(name) && !known.includes(`@types/${name}`),
+    );
+    expect(missing).toEqual([]);
   });
 });
 
