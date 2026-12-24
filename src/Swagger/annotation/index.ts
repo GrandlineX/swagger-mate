@@ -27,7 +27,9 @@ export type RouteMeta = {
   permission?: string[];
   requestSchema?: SSchemaEl | CoreEntity | string;
   responseSchema?: SSchemaEl | CoreEntity | string;
+  /** `LIST`: the body is a list of `requestSchema`. The kernel checks it that way. */
   requestType?: ResponseRequestTypes;
+  /** `LIST`: the answer is a list of `responseSchema` */
   responseType?: ResponseRequestTypes;
   responseCodes?: HttpStatusTypes[];
 } & SwaggerRPathConf;

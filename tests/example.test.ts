@@ -157,6 +157,41 @@ describe('permission', () => {
   });
 });
 
+describe('request body and deprecated', () => {
+  const path = (meta: RouteMeta) =>
+    SwaggerUtil.routeToSwaggerPath({ type: 'POST', path: '/list', meta })[
+      '/list'
+    ].post!;
+  const body = (meta: RouteMeta) =>
+    path(meta).requestBody?.content?.['application/json']?.schema;
+  const $ref = '#/components/schemas/Entity01';
+  const item = { type: 'string' } as const;
+
+  test.each([
+    ['entity', new Entity01(), { $ref }],
+    ['reference', $ref, { $ref }],
+    ['schema', item, item],
+  ])('%s: only requestType makes a list', (_, requestSchema, single) => {
+    const list = { type: 'array', items: single };
+    expect(body({ requestSchema })).toEqual(single);
+    expect(body({ requestSchema, responseType: 'LIST' })).toEqual(single);
+    expect(body({ requestSchema, requestType: 'SINGLE' })).toEqual(single);
+    expect(body({ requestSchema, requestType: 'LIST' })).toEqual(list);
+  });
+
+  test('requestType does not change the answer', () => {
+    const { responses } = path({ responseSchema: item, requestType: 'LIST' });
+    expect(responses?.['200']).toMatchObject({
+      content: { 'application/json': { schema: item } },
+    });
+  });
+
+  test('deprecated is part of the file', () => {
+    expect(path({ deprecated: true }).deprecated).toBe(true);
+    expect(JSON.stringify(path({}))).not.toContain('deprecated');
+  });
+});
+
 describe('path prefix', () => {
   const conf: SwaggerConfig = {
     openapi: OPENAPI_VERSION,

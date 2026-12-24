@@ -7,6 +7,10 @@ need the same version. Then create your API clients again.
 
 You no longer have to install `reflect-metadata` by hand to build a client.
 
+`requestType` decides whether the body of a request is a list. Before, a route with an entity or
+a reference as `requestSchema` described a list if `responseType` was `'LIST'`. If such a route
+does expect a list, set `requestType: 'LIST'`. The kernel then also checks the body as a list.
+
 ## From 2.0 to 3.0
 
 ### Schemas

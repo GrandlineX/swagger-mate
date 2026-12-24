@@ -149,6 +149,7 @@ export default class SwaggerUtil {
       operationId: route.meta?.operationId,
       requestBody: route.meta?.requestBody,
       parameters: route.meta?.parameters,
+      deprecated: route.meta?.deprecated,
     };
     if (route.meta) {
       // Handle requestBody
@@ -160,10 +161,14 @@ export default class SwaggerUtil {
           ) {
             conf.requestBody = SPathUtil.refRequest(
               route.meta.requestSchema,
-              route.meta.responseType === 'LIST',
+              route.meta.requestType === 'LIST',
             );
           } else {
-            conf.requestBody = SPathUtil.jsonBody(route.meta.requestSchema);
+            conf.requestBody = SPathUtil.jsonBody(
+              route.meta.requestType === 'LIST'
+                ? { type: 'array', items: route.meta.requestSchema }
+                : route.meta.requestSchema,
+            );
           }
         }
       }

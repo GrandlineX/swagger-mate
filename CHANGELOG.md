@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 ### Changed
 - The npm package no longer contains `CHANGELOG.md` and `MIGRATION.md`, both files are in the repository
+- Breaking: `requestType: 'LIST'` in `@Route` makes the body of the request a list. Before, `responseType` decided this for entities and references, and `requestType` had no effect. See [MIGRATION.md](MIGRATION.md)
+### Fixed
+- `deprecated` in `@Route` is part of the OpenAPI file, so generated clients mark the function as well
 
 ## [4.0.0-alpha.1] - Unreleased
 ### Added
