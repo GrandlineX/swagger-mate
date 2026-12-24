@@ -1,109 +1,90 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>@grandlinex/swagger-mate</title><meta name="description" content="Documentation for @grandlinex/swagger-mate"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
-<div class="tsd-toolbar-contents container"><a href="index.html" class="title">@grandlinex/swagger-mate</a>
-<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>@grandlinex/swagger-mate - v4.0.0</title><meta name="description" content="Documentation for @grandlinex/swagger-mate"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="index.html" class="title">@grandlinex/swagger-mate - v4.0.0</a>
+<div id="tsd-toolbar-links"><a href="https://www.grandlinex.com/docs/packages/swagger-mate/">Documentation</a><a href="https://github.com/GrandlineX/swagger-mate">GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
 <ul role="listbox" id="tsd-search-results"></ul>
 <div id="tsd-search-status" aria-live="polite" aria-atomic="true">
 <div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header>
 <div class="container container-main">
 <div class="col-content">
 <div class="tsd-page-title">
-<h1>@grandlinex/swagger-mate</h1></div>
-<div class="tsd-panel tsd-typography"><h1 id="swagger-mate" class="tsd-anchor-link">Swagger-Mate<a href="#swagger-mate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<h1>@grandlinex/swagger-mate - v4.0.0</h1></div>
+<div class="tsd-panel tsd-typography"><h1 id="grandlinex-swagger-mate" class="tsd-anchor-link">GrandLineX Swagger-Mate<a href="#grandlinex-swagger-mate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
 <blockquote>
-<p>GrandLineX Swagger-Mate  project</p>
+<p>Route decorators, OpenAPI files and generated API clients for GrandLineX</p>
 </blockquote>
-<p><a href="https://github.com/GrandlineX/swagger-mate"><img src="https://badge.fury.io/gh/grandlinex%2Fswagger-mate.svg" alt="GitHub"></a>
-<a href="https://www.npmjs.com/package/@grandlinex/swagger-mate"><img src="https://img.shields.io/static/v1?label=NPM&amp;message=Package&amp;color=red&amp;logo=NPM" alt="NPM"></a>
-<img src="https://img.shields.io/static/v1?label=Language&amp;message=TypeScript&amp;color=blue&amp;logo=TypeScript" alt="TS"></p>
-<h3 id="status" class="tsd-anchor-link">Status<a href="#status" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<p><img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=alert_status" alt="Quality Gate Status">
-<img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=security_rating" alt="Security Rating">
-<img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=sqale_rating" alt="Maintainability Rating">
-<img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=reliability_rating" alt="Reliability Rating">
-<img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=coverage" alt="Coverage"></p>
-<h3 id="issues" class="tsd-anchor-link">Issues<a href="#issues" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<p><img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=bugs" alt="Bugs">
-<img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=vulnerabilities" alt="Vulnerabilities">
-<img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=code_smells" alt="Code Smells"></p>
-<h2 id="features" class="tsd-anchor-link">Features<a href="#features" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><a href="https://www.npmjs.com/package/@grandlinex/swagger-mate"><img src="https://img.shields.io/npm/v/@grandlinex/swagger-mate?logo=npm" alt="npm"></a>
+<a href="https://github.com/GrandlineX/swagger-mate"><img src="https://img.shields.io/badge/GitHub-swagger--mate-181717?logo=github" alt="GitHub"></a>
+<a href="LICENSE"><img src="https://img.shields.io/npm/l/@grandlinex/swagger-mate" alt="License"></a></p>
+<p><a href="https://sonarcloud.io/summary/overall?id=GrandlineX_swagger-mate"><img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=alert_status" alt="Quality Gate"></a>
+<a href="https://sonarcloud.io/summary/overall?id=GrandlineX_swagger-mate"><img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=coverage" alt="Coverage"></a>
+<a href="https://sonarcloud.io/summary/overall?id=GrandlineX_swagger-mate"><img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=reliability_rating" alt="Reliability"></a>
+<a href="https://sonarcloud.io/summary/overall?id=GrandlineX_swagger-mate"><img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=security_rating" alt="Security"></a>
+<a href="https://sonarcloud.io/summary/overall?id=GrandlineX_swagger-mate"><img src="https://sonarcloud.io/api/project_badges/measure?project=GrandlineX_swagger-mate&amp;metric=sqale_rating" alt="Maintainability"></a></p>
+<p><strong><a href="https://www.grandlinex.com/docs/packages/swagger-mate/">Documentation</a></strong> · <a href="https://www.grandlinex.com/swagger-mate/">API reference</a> · <a href="media/CHANGELOG.md">Changelog</a> · <a href="media/MIGRATION.md">Migration</a></p>
+<p>Part of <a href="https://www.grandlinex.com/">GrandLineX</a>, a modular TypeScript framework for servers and desktop apps.</p>
+<p>All GrandLineX packages in a project need the same major and minor version.</p>
 <ul>
-<li>Generate swagger.{json|yml} from code</li>
-<li>Generate Api client from swagger.{json|yml}</li>
+<li>Decorators such as <code>@Route</code> describe your routes</li>
+<li>Writes <code>openapi.json</code> in OpenAPI 3.2.0</li>
+<li>Generates a typed API client as an npm package</li>
 </ul>
-<h2 id="quick-start" class="tsd-anchor-link">Quick Start<a href="#quick-start" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<h3 id="install" class="tsd-anchor-link">Install<a href="#install" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<ol>
-<li>Insatal npm package</li>
-</ol>
-<pre><code class="shell"><span class="hl-0">  </span><span class="hl-1">npm</span><span class="hl-0"> </span><span class="hl-2">i</span><span class="hl-0">  </span><span class="hl-2">@grandlinex/swagger-mate</span>
+<h2 id="install" class="tsd-anchor-link">Install<a href="#install" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="sh"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-3">-D</span><span class="hl-1"> </span><span class="hl-2">@grandlinex/swagger-mate</span>
 </code><button type="button">Copy</button></pre>
 
-<ol start="2">
-<li>Update package.json</li>
-</ol>
-<pre><code class="json"><span class="hl-0">{</span><br/><span class="hl-0">  </span><span class="hl-3">//...</span><br/><span class="hl-0">  </span><span class="hl-4">&quot;scripts&quot;</span><span class="hl-0">: {</span><br/><span class="hl-0">    </span><span class="hl-4">&quot;makeSpec&quot;</span><span class="hl-0">: </span><span class="hl-2">&quot;swagger-mate&quot;</span><span class="hl-0">,</span><br/><span class="hl-0">    </span><span class="hl-4">&quot;serveSpec&quot;</span><span class="hl-0">: </span><span class="hl-2">&quot;swagger-mate --serve&quot;</span><span class="hl-0">,</span><br/><span class="hl-0">    </span><span class="hl-4">&quot;buildSpecMain&quot;</span><span class="hl-0">: </span><span class="hl-2">&quot;swagger-mate --build --main&quot;</span><span class="hl-0">,</span><br/><span class="hl-0">    </span><span class="hl-4">&quot;buildSpecDev&quot;</span><span class="hl-0">: </span><span class="hl-2">&quot;swagger-mate --build --dev&quot;</span><br/><span class="hl-0">  },</span><br/><span class="hl-0">  </span><span class="hl-4">&quot;glx&quot;</span><span class="hl-0">: {</span><br/><span class="hl-0">    </span><span class="hl-4">&quot;kernel&quot;</span><span class="hl-0">: </span><span class="hl-2">&quot;dist/Kernel.js&quot;</span><br/><span class="hl-0">  }</span><br/><span class="hl-0">  </span><span class="hl-3">//...</span><br/><span class="hl-0">}</span>
+<p>The decorators also come with <code>@grandlinex/kernel</code>.</p>
+<h2 id="usage" class="tsd-anchor-link">Usage<a href="#usage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The command reads the compiled kernel class, its path is in the <code>package.json</code>. The class has
+to be the default export of its file.</p>
+<pre><code class="json"><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;scripts&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">    </span><span class="hl-4">&quot;spec&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;npm run build &amp;&amp; swagger-mate-esm&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-4">&quot;spec:serve&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;npm run build &amp;&amp; swagger-mate-esm --serve&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-4">&quot;spec:client&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;npm run build &amp;&amp; swagger-mate-esm --build --main&quot;</span><br/><span class="hl-1">  },</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;glx&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">    </span><span class="hl-4">&quot;kernel&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;dist/AppKernel.js&quot;</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span>
 </code><button type="button">Copy</button></pre>
 
 <table>
 <thead>
 <tr>
 <th>Command</th>
-<th>Description</th>
+<th>Result</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>npm run makeSpec</code></td>
-<td>make <code>openapi.json</code></td>
+<td><code>swagger-mate-esm</code></td>
+<td>Writes <code>openapi.json</code></td>
 </tr>
 <tr>
-<td><code>npm run serveSpec</code></td>
-<td>serve <code>openapi.json</code> with <a href="https://github.com/swagger-api/swagger-ui">swagger-ui</a></td>
+<td><code>swagger-mate-esm --serve</code></td>
+<td>Also shows it in the browser with Scalar, <code>--serve swagger-ui</code> with Swagger UI</td>
 </tr>
 <tr>
-<td><code>npm run buildSpecMain</code></td>
-<td>build api client (prod)</td>
+<td><code>swagger-mate-esm --build --main</code></td>
+<td>Also creates an API client in the folder <code>gen</code></td>
 </tr>
 <tr>
-<td><code>npm run buildSpecDev</code></td>
-<td>build api client (dev)</td>
+<td><code>swagger-mate-esm --build --dev</code></td>
+<td>The same with an alpha version number</td>
 </tr>
 </tbody>
 </table>
-<h3 id="serve-option" class="tsd-anchor-link">Serve option<a href="#serve-option" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<blockquote>
-<p>Default port = 9000</p>
-</blockquote>
-<p>ENV variables</p>
-<table>
-<thead>
-<tr>
-<th>ENV</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>SW_PORT</td>
-<td>set custom serve port</td>
-</tr>
-<tr>
-<td>SW_AUTH</td>
-<td>set default bearer token</td>
-</tr>
-</tbody>
-</table>
-<h2 id="define-types" class="tsd-anchor-link">Define types<a href="#define-types" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>swagger-mate always emits OpenAPI <strong>3.2.0</strong>. The <code>openapi</code> field is optional and is
-normalized to <code>3.2.0</code> on every output, so it can be omitted.</p>
-<h3 id="kernel" class="tsd-anchor-link">Kernel<a href="#kernel" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<pre><code class="typescript"><span class="hl-5">import</span><span class="hl-0"> { </span><span class="hl-6">SPathUtil</span><span class="hl-0">, </span><span class="hl-6">Swagger</span><span class="hl-0"> } </span><span class="hl-5">from</span><span class="hl-0"> </span><span class="hl-2">&#39;@grandlinex/swagger-mate&#39;</span><span class="hl-0">;</span><br/><span class="hl-3">// OpenApi 3.2.0 - Root Api definition</span><br/><span class="hl-0">@</span><span class="hl-1">Swagger</span><span class="hl-0">({</span><br/><span class="hl-0">  </span><span class="hl-6">info:</span><span class="hl-0"> {</span><br/><span class="hl-0">    </span><span class="hl-6">title:</span><span class="hl-0"> </span><span class="hl-2">&#39;KernelTest&#39;</span><span class="hl-0">,</span><br/><span class="hl-0">    </span><span class="hl-6">version:</span><span class="hl-0"> </span><span class="hl-2">&#39;0.1.0&#39;</span><span class="hl-0">, </span><span class="hl-3">// Version (optional) will be read from package.json</span><br/><span class="hl-0">  },</span><br/><span class="hl-0">  </span><span class="hl-6">servers:</span><span class="hl-0"> [</span><br/><span class="hl-0">    {</span><br/><span class="hl-0">      </span><span class="hl-6">url:</span><span class="hl-0"> </span><span class="hl-2">&#39;http://localhost:9257&#39;</span><span class="hl-0">,</span><br/><span class="hl-0">      </span><span class="hl-6">description:</span><span class="hl-0"> </span><span class="hl-2">&#39;LocalDev&#39;</span><span class="hl-0">,</span><br/><span class="hl-0">    },</span><br/><span class="hl-0">  ],</span><br/><span class="hl-0">  </span><span class="hl-6">paths:</span><span class="hl-0"> {</span><br/><span class="hl-0">      </span><span class="hl-3">// Static definition</span><br/><span class="hl-0">    </span><span class="hl-2">&#39;/version&#39;</span><span class="hl-6">:</span><span class="hl-0"> {</span><br/><span class="hl-0">      </span><span class="hl-6">get:</span><span class="hl-0"> {</span><br/><span class="hl-0">        </span><span class="hl-6">description:</span><span class="hl-0"> </span><span class="hl-2">&#39;Get version&#39;</span><span class="hl-0">,</span><br/><span class="hl-0">        </span><span class="hl-6">operationId:</span><span class="hl-0"> </span><span class="hl-2">&#39;getVersion&#39;</span><span class="hl-0">,</span><br/><span class="hl-0">        </span><span class="hl-6">responses:</span><span class="hl-0"> </span><span class="hl-6">SPathUtil</span><span class="hl-0">.</span><span class="hl-1">defaultResponse</span><span class="hl-0">(</span><span class="hl-2">&#39;200&#39;</span><span class="hl-0">, </span><span class="hl-2">&#39;500&#39;</span><span class="hl-0">),</span><br/><span class="hl-0">      },</span><br/><span class="hl-0">    },</span><br/><span class="hl-0">   </span><span class="hl-3">// Dynamic definition will be read from @SPath</span><br/><span class="hl-0">  },</span><br/><span class="hl-0">  </span><span class="hl-6">security:</span><span class="hl-0"> [</span><br/><span class="hl-0">    {</span><br/><span class="hl-0">      </span><span class="hl-6">bearerAuth:</span><span class="hl-0"> [],</span><br/><span class="hl-0">    },</span><br/><span class="hl-0">  ],</span><br/><span class="hl-0">  </span><span class="hl-6">components:</span><span class="hl-0"> {</span><br/><span class="hl-0">    </span><span class="hl-6">securitySchemes:</span><span class="hl-0"> {</span><br/><span class="hl-0">      </span><span class="hl-6">bearerAuth:</span><span class="hl-0"> {</span><br/><span class="hl-0">        </span><span class="hl-6">type:</span><span class="hl-0"> </span><span class="hl-2">&#39;http&#39;</span><span class="hl-0">,</span><br/><span class="hl-0">        </span><span class="hl-6">scheme:</span><span class="hl-0"> </span><span class="hl-2">&#39;bearer&#39;</span><span class="hl-0">,</span><br/><span class="hl-0">        </span><span class="hl-6">bearerFormat:</span><span class="hl-0"> </span><span class="hl-2">&#39;JWT&#39;</span><span class="hl-0">,</span><br/><span class="hl-0">      },</span><br/><span class="hl-0">    },</span><br/><span class="hl-0">  },</span><br/><span class="hl-0">})</span><br/><span class="hl-5">export</span><span class="hl-0"> </span><span class="hl-5">default</span><span class="hl-0"> </span><span class="hl-7">class</span><span class="hl-0"> </span><span class="hl-8">SomeKernel</span><span class="hl-0"> {}</span><br/>
+<p>If your project is compiled to CommonJS, use <code>swagger-mate</code> instead of <code>swagger-mate-esm</code>.</p>
+<p><code>SW_PORT</code> changes the port of <code>--serve</code>, 9000 by default. <code>SW_AUTH</code> is the token that Swagger
+UI signs in with.</p>
+<h2 id="describe-the-api" class="tsd-anchor-link">Describe the API<a href="#describe-the-api" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="ts"><span class="hl-5">import</span><span class="hl-1"> { </span><span class="hl-6">ActionMode</span><span class="hl-1">, </span><span class="hl-6">Kernel</span><span class="hl-1">, </span><span class="hl-6">Route</span><span class="hl-1">, </span><span class="hl-6">RouteApiAction</span><span class="hl-1">, </span><span class="hl-6">Swagger</span><span class="hl-1"> } </span><span class="hl-5">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@grandlinex/kernel&#39;</span><span class="hl-1">;</span><br/><br/><span class="hl-1">@</span><span class="hl-0">Swagger</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-6">info:</span><span class="hl-1"> { </span><span class="hl-6">title:</span><span class="hl-1"> </span><span class="hl-2">&#39;Shop API&#39;</span><span class="hl-1">, </span><span class="hl-6">version:</span><span class="hl-1"> </span><span class="hl-2">&#39;1.0.0&#39;</span><span class="hl-1"> },</span><br/><span class="hl-1">  </span><span class="hl-6">servers:</span><span class="hl-1"> [{ </span><span class="hl-6">url:</span><span class="hl-1"> </span><span class="hl-2">&#39;http://localhost:9257&#39;</span><span class="hl-1"> }],</span><br/><span class="hl-1">  </span><span class="hl-6">components:</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-6">securitySchemes:</span><span class="hl-1"> {</span><br/><span class="hl-1">      </span><span class="hl-6">bearerAuth:</span><span class="hl-1"> { </span><span class="hl-6">type:</span><span class="hl-1"> </span><span class="hl-2">&#39;http&#39;</span><span class="hl-1">, </span><span class="hl-6">scheme:</span><span class="hl-1"> </span><span class="hl-2">&#39;bearer&#39;</span><span class="hl-1">, </span><span class="hl-6">bearerFormat:</span><span class="hl-1"> </span><span class="hl-2">&#39;JWT&#39;</span><span class="hl-1"> },</span><br/><span class="hl-1">    },</span><br/><span class="hl-1">  },</span><br/><span class="hl-1">  </span><span class="hl-6">security:</span><span class="hl-1"> [{ </span><span class="hl-6">bearerAuth:</span><span class="hl-1"> [] }],</span><br/><span class="hl-1">  </span><span class="hl-6">paths:</span><span class="hl-1"> {},</span><br/><span class="hl-1">})</span><br/><span class="hl-5">export</span><span class="hl-1"> </span><span class="hl-5">default</span><span class="hl-1"> </span><span class="hl-3">class</span><span class="hl-1"> </span><span class="hl-7">AppKernel</span><span class="hl-1"> </span><span class="hl-3">extends</span><span class="hl-1"> </span><span class="hl-7">Kernel</span><span class="hl-1"> {}</span>
 </code><button type="button">Copy</button></pre>
 
-<h3 id="action" class="tsd-anchor-link">Action<a href="#action" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<pre><code class="typescript"><span class="hl-5">import</span><span class="hl-0"> { </span><span class="hl-6">SPathUtil</span><span class="hl-0">, </span><span class="hl-6">Swagger</span><span class="hl-0"> } </span><span class="hl-5">from</span><span class="hl-0"> </span><span class="hl-2">&#39;@grandlinex/swagger-mate&#39;</span><span class="hl-0">;</span><br/><br/><span class="hl-3">// OpenApi 3.2.0 - Patch definition</span><br/><span class="hl-0">@</span><span class="hl-1">SPath</span><span class="hl-0">({</span><br/><span class="hl-0">    </span><span class="hl-2">&#39;/test&#39;</span><span class="hl-6">:</span><span class="hl-0"> {</span><br/><span class="hl-0">        </span><span class="hl-6">get:</span><span class="hl-0"> {</span><br/><span class="hl-0">            </span><span class="hl-6">description:</span><span class="hl-0"> </span><span class="hl-2">&#39;test&#39;</span><span class="hl-0">,</span><br/><span class="hl-0">            </span><span class="hl-6">operationId:</span><span class="hl-0"> </span><span class="hl-2">&#39;getTest&#39;</span><span class="hl-0">, </span><span class="hl-3">// name for the js api client</span><br/><span class="hl-0">            </span><span class="hl-6">summary:</span><span class="hl-0"> </span><span class="hl-2">&#39;Descritption summary&#39;</span><span class="hl-0">,</span><br/><span class="hl-0">            </span><span class="hl-6">responses:</span><span class="hl-0"> </span><span class="hl-6">SPathUtil</span><span class="hl-0">.</span><span class="hl-1">defaultResponse</span><span class="hl-0">(</span><span class="hl-2">&#39;200&#39;</span><span class="hl-0">,</span><span class="hl-2">&#39;400&#39;</span><span class="hl-0">, </span><span class="hl-2">&#39;500&#39;</span><span class="hl-0">)</span><br/><span class="hl-0">        },</span><br/><span class="hl-0">    },</span><br/><span class="hl-0">})</span><br/><span class="hl-5">export</span><span class="hl-0"> </span><span class="hl-5">default</span><span class="hl-0"> </span><span class="hl-7">class</span><span class="hl-0"> </span><span class="hl-8">SomeBaseApiAction</span><span class="hl-0"> {}</span><br/>
+<pre><code class="ts"><span class="hl-1">@</span><span class="hl-0">Route</span><span class="hl-1">(</span><span class="hl-2">&#39;GET&#39;</span><span class="hl-1">, </span><span class="hl-2">&#39;/hello&#39;</span><span class="hl-1">, {</span><br/><span class="hl-1">  </span><span class="hl-6">operationId:</span><span class="hl-1"> </span><span class="hl-2">&#39;hello&#39;</span><span class="hl-1">, </span><span class="hl-8">// Name of the function in the client</span><br/><span class="hl-1">  </span><span class="hl-6">summary:</span><span class="hl-1"> </span><span class="hl-2">&#39;Say hello&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-6">responseSchema:</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-6">type:</span><span class="hl-1"> </span><span class="hl-2">&#39;object&#39;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-6">properties:</span><span class="hl-1"> { </span><span class="hl-6">hello:</span><span class="hl-1"> { </span><span class="hl-6">type:</span><span class="hl-1"> </span><span class="hl-2">&#39;string&#39;</span><span class="hl-1"> } },</span><br/><span class="hl-1">    </span><span class="hl-6">required:</span><span class="hl-1"> [</span><span class="hl-2">&#39;hello&#39;</span><span class="hl-1">],</span><br/><span class="hl-1">  },</span><br/><span class="hl-1">  </span><span class="hl-6">responseCodes:</span><span class="hl-1"> [</span><span class="hl-2">&#39;200&#39;</span><span class="hl-1">],</span><br/><span class="hl-1">})</span><br/><span class="hl-5">export</span><span class="hl-1"> </span><span class="hl-5">default</span><span class="hl-1"> </span><span class="hl-3">class</span><span class="hl-1"> </span><span class="hl-7">HelloAction</span><span class="hl-1"> </span><span class="hl-3">extends</span><span class="hl-1"> </span><span class="hl-7">RouteApiAction</span><span class="hl-1"> {</span><br/><span class="hl-1">  </span><span class="hl-8">// ...</span><br/><span class="hl-1">}</span>
 </code><button type="button">Copy</button></pre>
 
+<h2 id="path-prefix" class="tsd-anchor-link">Path prefix<a href="#path-prefix" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>If a gateway serves your app under another path, put it in front of all routes in the
+OpenAPI file and the generated client:</p>
+<pre><code class="json"><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;glx&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">    </span><span class="hl-4">&quot;kernel&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;dist/AppKernel.js&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-4">&quot;pathPrefix&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;/s/shop&quot;</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<p><code>swagger-mate --prefix /s/shop</code> does the same and counts more than the <code>package.json</code>. The
+routes of the app itself stay as they are.</p>
+<h2 id="license" class="tsd-anchor-link">License<a href="#license" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><a href="media/LICENSE">BSD-3-Clause</a></p>
 </div></div>
 <div class="col-sidebar">
 <div class="page-menu">
@@ -119,25 +100,16 @@ normalized to <code>3.2.0</code> on every output, so it can be omitted.</p>
 <div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
 <details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
 <h3>On This Page</h3></summary>
-<div class="tsd-accordion-details"><a href="#swagger-mate"><span>Swagger-<wbr/>Mate</span></a>
-<ul>
-<li>
-<ul>
-<li><a href="#status"><span>Status</span></a></li>
-<li><a href="#issues"><span>Issues</span></a></li></ul></li>
-<li><a href="#features"><span>Features</span></a></li>
-<li><a href="#quick-start"><span>Quick <wbr/>Start</span></a></li>
-<li>
+<div class="tsd-accordion-details"><a href="#grandlinex-swagger-mate"><span>Grand<wbr/>Line<wbr/>X <wbr/>Swagger-<wbr/>Mate</span></a>
 <ul>
 <li><a href="#install"><span>Install</span></a></li>
-<li><a href="#serve-option"><span>Serve option</span></a></li></ul></li>
-<li><a href="#define-types"><span>Define types</span></a></li>
-<li>
-<ul>
-<li><a href="#kernel"><span>Kernel</span></a></li>
-<li><a href="#action"><span>Action</span></a></li></ul></li></ul></div></details></div>
+<li><a href="#usage"><span>Usage</span></a></li>
+<li><a href="#describe-the-api"><span>Describe the <wbr/>API</span></a></li>
+<li><a href="#path-prefix"><span>Path prefix</span></a></li>
+<li><a href="#license"><span>License</span></a></li></ul></div></details></div>
 <div class="site-menu">
-<nav class="tsd-navigation"><a href="modules.html">@grandlinex/swagger-mate</a>
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://www.grandlinex.com/docs/packages/swagger-mate/" class="tsd-nav-link">Documentation</a><a href="https://github.com/GrandlineX/swagger-mate" class="tsd-nav-link">GitHub</a></nav>
+<nav class="tsd-navigation"><a href="modules.html">@grandlinex/swagger-mate - v4.0.0</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
 <li>Loading...</li></ul></nav></div></div></div><footer>
 <p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="30" failures="0" errors="0" time="0.189143756">
+    <testsuite name="tests/example.test.ts" timestamp="2026-12-24T02:10:31.400Z" hostname="runnervmee2he" tests="30" failures="0" errors="0" skipped="0" time="0.189143756">
+        <testcase classname="tests/example.test.ts" name="MetaValidation &gt; root" time="0.001554755">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="MetaValidation &gt; call-1" time="0.000228277">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="MetaValidation &gt; call-2" time="0.000126136">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="MetaValidation &gt; call-write" time="0.007716601">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="MetaValidation &gt; schema" time="0.00027124">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="OpenAPI 3.2.0 &gt; injects version when omitted" time="0.000338639">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="OpenAPI 3.2.0 &gt; mergeConfig normalizes a legacy 3.0.3 spec" time="0.000316588">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="OpenAPI 3.2.0 &gt; entity schema uses type arrays instead of nullable" time="0.000950153">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="Client Gen &gt; call-write" time="0.139785086">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="Client Gen &gt; tsconfig.json needs only types the package has" time="0.000436524">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="Client Gen &gt; tsconfig-cjs.json needs only types the package has" time="0.000235467">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="WebInterface &gt; start" time="0.004380587">
+            <system-out>
+[L][2026-12-24 02:10:31](SwaggerUtil) swagger-ui listen on http://localhost:9009#
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="WebInterface &gt; calls" time="0.025728138">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="WebInterface &gt; stop" time="0.000443345">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="permission &gt; adds the answer 403" time="0.000269358">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="permission &gt; keeps an answer of your own and does not change it" time="0.000350327">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="permission &gt; a route without permissions stays as it is" time="0.000161879">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="request body and deprecated &gt; entity: only requestType makes a list" time="0.00044061">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="request body and deprecated &gt; reference: only requestType makes a list" time="0.000275046">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="request body and deprecated &gt; schema: only requestType makes a list" time="0.000145965">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="request body and deprecated &gt; requestType does not change the answer" time="0.000642999">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="request body and deprecated &gt; deprecated is part of the file" time="0.000188278">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="path prefix &gt; puts /s/shop in front of all paths" time="0.000287234">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="path prefix &gt; puts s/shop in front of all paths" time="0.000130292">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="path prefix &gt; puts /s/shop/ in front of all paths" time="0.000113157">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="path prefix &gt; puts //s//shop// in front of all paths" time="0.000139526">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="path prefix &gt; &quot;&quot; changes nothing" time="0.000095741">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="path prefix &gt; &quot;/&quot; changes nothing" time="0.000056163">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="path prefix &gt; the argument counts more than the package.json" time="0.000299182">
+        </testcase>
+        <testcase classname="tests/example.test.ts" name="path prefix &gt; refuses a missing or wrong value" time="0.000980457">
+        </testcase>
+    </testsuite>
+</testsuites>
