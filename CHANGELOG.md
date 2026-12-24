@@ -1,23 +1,19 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
-### Changed
-- The npm package no longer contains `CHANGELOG.md` and `MIGRATION.md`, both files are in the repository
-- Breaking: `requestType: 'LIST'` in `@Route` makes the body of the request a list. Before, `responseType` decided this for entities and references, and `requestType` had no effect. See [MIGRATION.md](MIGRATION.md)
-### Fixed
-- `deprecated` in `@Route` is part of the OpenAPI file, so generated clients mark the function as well
-
-## [4.0.0-alpha.1] - Unreleased
+## [4.0.0] - 2026-12-24
 ### Added
 - `glx.pathPrefix` in the `package.json` and `--prefix /path` put a path in front of all routes, for example for a service behind a gateway. `SwaggerUtil.withPathPrefix` does the same in code
 - `permission` in `@Route`: the answer 403 is part of the OpenAPI file. The kernel checks the permissions
 ### Changed
-- Breaking: needs exactly `@grandlinex/core` and `@grandlinex/base-con` 4.0.0-alpha.1
+- Breaking: needs `@grandlinex/core` and `@grandlinex/base-con` 4.0, any patch version
 - Generated clients ask for the version of `@grandlinex/base-con` that `swagger-mate` uses itself
 - The README describes installation, use and settings, and links to the new documentation
+- The npm package no longer contains `CHANGELOG.md` and `MIGRATION.md`, both files are in the repository
+- Breaking: `requestType: 'LIST'` in `@Route` makes the body of the request a list. Before, `responseType` decided this for entities and references, and `requestType` had no effect. See [MIGRATION.md](MIGRATION.md)
 ### Fixed
 - Generated clients can be built without installing `reflect-metadata` by hand
+- `deprecated` in `@Route` is part of the OpenAPI file, so generated clients mark the function as well
 
 ## [3.0.3] - 2026-08-28
 ### Added
